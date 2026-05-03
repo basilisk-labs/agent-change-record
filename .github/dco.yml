@@ -1,0 +1,7 @@
+require:
+  members: false
+  contributors: true
+  collaborators: true
+allowRemediationCommits:
+  individual: true
+  thirdParty: true

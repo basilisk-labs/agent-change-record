@@ -15,11 +15,13 @@ is missing or has a different digest.
 
 ## 3. Record integrity
 
-`integrity.record_digest` is computed over the canonicalized JSON record with:
+`integrity.record_digest` is computed over the RFC 8785 JSON Canonicalization Scheme representation
+of the record with:
 
 - `integrity.record_digest` set to `null`
 - `integrity.signatures` set to `[]`
 
-The canonicalization algorithm is RFC 8785 JSON Canonicalization Scheme.
+`record_digest=null` is allowed only for schema fixtures, drafts, and records before integrity
+finalization. CI validators must reject null digest when `result.merge_ready=true`.
 
 Signatures are optional in v0.1.
