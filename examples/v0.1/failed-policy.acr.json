@@ -9,8 +9,8 @@
   },
   "repository": {
     "vcs": "git",
-    "base_commit": "abc123",
-    "work_commit": "def456"
+    "base_commit": "1111111111111111111111111111111111111111",
+    "work_commit": "2222222222222222222222222222222222222222"
   },
   "task": {
     "task_id": "202605030102-FAIL01",

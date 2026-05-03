@@ -41,6 +41,9 @@ ACR is a derived evidence projection. It MUST NOT be treated as the canonical so
 Producers SHOULD generate ACR from canonical task, plan, approval, verification, policy, finish, and
 Git state. Validators SHOULD compare ACR back to those sources in local and CI modes.
 
+Schema validation only proves JSON shape. It does not prove merge readiness. Normative validation
+classes and merge-gate invariants are defined in [`validation.md`](validation.md).
+
 ## 4. Default path
 
 For AgentPlane-compatible repositories, the default path is:
@@ -59,6 +62,10 @@ ACR separates actual work from evidence commits:
 ```text
 base_commit -> work_commit -> evidence_commit
 ```
+
+`repository.base_commit` and `repository.work_commit` are Git object IDs. They MUST be hexadecimal
+object IDs with 7 to 64 characters. Branch names, tags, and pseudo refs belong in `base_ref` and
+`work_ref`, not in commit fields.
 
 `repository.work_commit` is REQUIRED. It identifies the implementation change. The ACR file MAY be
 committed later in a separate evidence commit.
@@ -182,7 +189,8 @@ Allowed `status` values:
 - `rejected`
 - `waived`
 
-If `status` is `approved`, validators SHOULD require a plan approval in `approvals`.
+If `status` is `approved`, CI validators MUST require a plan approval in `approvals` before
+accepting `result.merge_ready=true`.
 
 ### `permissions`
 
@@ -193,9 +201,16 @@ Required:
 - `network.mode`
 - `secrets.access`
 
-Allowed values for both fields:
+Allowed `network.mode` values:
 
-- `disabled` or `none` where applicable
+- `disabled`
+- `approval_required`
+- `allowed`
+- `unknown`
+
+Allowed `secrets.access` values:
+
+- `none`
 - `approval_required`
 - `allowed`
 - `unknown`
@@ -240,7 +255,7 @@ Allowed `verification.status` values:
 - `not_run`
 - `waived`
 
-`passed` SHOULD require at least one check and no required failed checks.
+`passed` MUST include at least one check before a record can be considered merge-ready.
 
 ### `approvals`
 
@@ -271,6 +286,8 @@ Records lifecycle result and merge readiness.
 - passed or approved-waived verification
 - no failed policy decisions
 - no unapproved manual override
+- non-null valid `integrity.record_digest`
+- evidence required by [`validation.md`](validation.md)
 
 ### `integrity`
 
@@ -281,8 +298,8 @@ Allowed values:
 - `digest_algorithm`: `sha256`
 - `canonicalization`: `rfc8785-jcs`
 
-`record_digest` is computed over canonicalized JSON with `integrity.record_digest` set to `null`
-and `integrity.signatures` set to `[]`.
+`record_digest` is computed over RFC 8785 canonicalized JSON with `integrity.record_digest` set to
+`null` and `integrity.signatures` set to `[]`.
 
 ### `extensions`
 

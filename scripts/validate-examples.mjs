@@ -34,6 +34,9 @@ let failures = 0;
 for (const file of [
   ...listJsonFiles(path.join(root, "examples/v0.1")),
   ...listJsonFiles(path.join(root, "tests/v0.1/valid")),
+  ...listJsonFiles(path.join(root, "tests/v0.1/schema-valid")),
+  ...listJsonFiles(path.join(root, "tests/v0.1/ci-valid")),
+  ...listJsonFiles(path.join(root, "tests/v0.1/ci-invalid")),
 ]) {
   const ok = validate(readJson(file));
   if (!ok) {
@@ -43,7 +46,10 @@ for (const file of [
   }
 }
 
-for (const file of listJsonFiles(path.join(root, "tests/v0.1/invalid"))) {
+for (const file of [
+  ...listJsonFiles(path.join(root, "tests/v0.1/invalid")),
+  ...listJsonFiles(path.join(root, "tests/v0.1/schema-invalid")),
+]) {
   const ok = validate(readJson(file));
   if (ok) {
     failures += 1;

@@ -18,6 +18,20 @@ Contributions are welcome when they improve ACR as a practical, verifiable stand
 - Add valid and invalid fixtures for schema changes.
 - Run `npm test`.
 - Avoid committing prompts, transcripts, secrets, private URLs, or personal data in examples.
+- Sign off every commit with `git commit -s`.
+
+## Developer Certificate of Origin
+
+All commits must include a DCO sign-off:
+
+```bash
+git commit -s
+```
+
+By signing off, you certify that you have the right to submit the contribution under the repository
+license. See [`DCO.md`](DCO.md).
+
+Inbound contributions are accepted under Apache-2.0.
 
 ## Style
 

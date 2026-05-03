@@ -1,12 +1,18 @@
 {
-  "name": "agent-change-record",
+  "name": "@basilisk-labs/acr",
   "version": "0.1.0",
   "private": true,
   "description": "Specification, schema, examples, and tests for Agent Change Record.",
   "type": "module",
   "scripts": {
-    "test": "node scripts/validate-examples.mjs",
+    "test": "npm run test:schema && npm run test:integrity",
+    "test:schema": "node scripts/validate-examples.mjs",
+    "test:integrity": "node scripts/validate-integrity.mjs",
+    "digest": "node scripts/compute-digest.mjs",
     "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "canonicalize": "^3.0.0"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

@@ -35,106 +35,38 @@ to those artifacts whenever local evidence is available.
 - Specification: ACR v0.1.0
 - Schema: [`spec/v0.1/acr.schema.json`](spec/v0.1/acr.schema.json)
 - Human-readable spec: [`spec/v0.1/acr.md`](spec/v0.1/acr.md)
+- Validation semantics: [`spec/v0.1/validation.md`](spec/v0.1/validation.md)
 - Versioning: [`VERSIONING.md`](VERSIONING.md)
 - Governance: [`GOVERNANCE.md`](GOVERNANCE.md)
+- Package identity: `@basilisk-labs/acr` (private until the import surface is published)
 
-## Minimal example
+## Validation classes
 
-```json
-{
-  "acr_version": "0.1.0",
-  "record_type": "agent_change_record",
-  "record_id": "acr_01HXEXAMPLE",
-  "created_at": "2026-05-03T12:00:00Z",
-  "producer": {
-    "name": "agentplane",
-    "version": "0.5.0"
-  },
-  "repository": {
-    "vcs": "git",
-    "base_commit": "abc123",
-    "work_commit": "def456"
-  },
-  "task": {
-    "task_id": "202605030101-ABC123",
-    "title": "Implement ACR v0.1",
-    "intent": "Add Agent Change Record generation and validation support."
-  },
-  "agent": {
-    "name": "Codex",
-    "agent_type": "coding_agent"
-  },
-  "plan": {
-    "status": "approved"
-  },
-  "permissions": {
-    "network": {
-      "mode": "disabled"
-    },
-    "secrets": {
-      "access": "none"
-    }
-  },
-  "policy": {
-    "decisions": [
-      {
-        "rule_id": "plan.required",
-        "decision": "pass",
-        "reason": "Approved plan exists."
-      }
-    ]
-  },
-  "changes": {
-    "summary": "Added ACR support.",
-    "diff_stats": {
-      "files_changed": 3,
-      "insertions": 240,
-      "deletions": 4
-    },
-    "files": [
-      {
-        "path": "packages/acr/src/index.ts",
-        "status": "added",
-        "risk_categories": ["schema", "tooling"]
-      }
-    ],
-    "risk": {
-      "level": "medium",
-      "categories": ["schema", "tooling"],
-      "protected_paths_touched": false
-    }
-  },
-  "verification": {
-    "status": "passed",
-    "checks": [
-      {
-        "check_id": "schema",
-        "type": "schema_validation",
-        "status": "passed"
-      }
-    ]
-  },
-  "approvals": [],
-  "evidence": [],
-  "result": {
-    "status": "finished",
-    "merge_ready": true
-  },
-  "integrity": {
-    "digest_algorithm": "sha256",
-    "record_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-    "canonicalization": "rfc8785-jcs",
-    "signatures": []
-  }
-}
-```
+ACR has multiple validation levels:
+
+- `schema-valid`: JSON shape, enums, and required fields.
+- `local-valid`: schema plus local evidence hashes, Git commits, ancestry, and record digest.
+- `ci-valid`: local validation plus merge-gate rules for plan approval, verification, waivers, and
+  policy decisions.
+- `merge-ready`: CI-valid with `result.merge_ready=true`.
+
+**Schema-valid does not mean merge-ready.** Tools MUST NOT treat JSON Schema success as approval to
+merge. Merge readiness is a semantic property checked by local and CI validators.
+
+## Examples
+
+- [`examples/v0.1/schema-minimal.acr.json`](examples/v0.1/schema-minimal.acr.json) is a
+  schema-valid draft record. It does not claim merge readiness and has `record_digest=null`.
+- [`examples/v0.1/merge-ready.acr.json`](examples/v0.1/merge-ready.acr.json) is a semantically
+  merge-ready record with approval, evidence, verification, and a computed digest.
+- Additional examples cover GitHub PRs, failed policy, waived verification, and high-risk changes.
 
 ## Repository layout
 
 ```text
-spec/v0.1/          normative ACR v0.1 specification and JSON Schema
+spec/v0.1/          normative ACR v0.1 specification, validation semantics, and JSON Schema
 examples/v0.1/      example records for common review situations
-tests/v0.1/         valid and invalid fixtures
+tests/v0.1/         schema and semantic validation fixtures
 docs/               implementation, privacy, integrity, and CI guidance
 rfcs/               design rationale and future proposals
 scripts/            repository validation scripts
@@ -147,7 +79,8 @@ npm install
 npm test
 ```
 
-The test suite validates all valid fixtures against the schema and confirms invalid fixtures fail.
+The test suite validates schema fixtures, recomputes record digests, verifies evidence hashes, and
+confirms CI-invalid fixtures fail semantic merge-gate validation.
 
 ## Adoption model
 
