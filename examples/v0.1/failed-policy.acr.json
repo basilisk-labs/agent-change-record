@@ -1,0 +1,87 @@
+{
+  "acr_version": "0.1.0",
+  "record_type": "agent_change_record",
+  "record_id": "acr_01HXFAILED",
+  "created_at": "2026-05-03T13:00:00Z",
+  "producer": {
+    "name": "agentplane",
+    "version": "0.5.0"
+  },
+  "repository": {
+    "vcs": "git",
+    "base_commit": "abc123",
+    "work_commit": "def456"
+  },
+  "task": {
+    "task_id": "202605030102-FAIL01",
+    "title": "Unsafe policy example",
+    "intent": "Show a syntactically valid record that is not merge-ready because policy failed."
+  },
+  "agent": {
+    "name": "unknown",
+    "agent_type": "unknown"
+  },
+  "plan": {
+    "status": "approved"
+  },
+  "permissions": {
+    "network": {
+      "mode": "disabled"
+    },
+    "secrets": {
+      "access": "none"
+    }
+  },
+  "policy": {
+    "decisions": [
+      {
+        "rule_id": "protected_path.approval.required",
+        "decision": "fail",
+        "reason": "Protected path was touched without approval."
+      }
+    ]
+  },
+  "changes": {
+    "summary": "Touched protected CI configuration without approval.",
+    "diff_stats": {
+      "files_changed": 1,
+      "insertions": 5,
+      "deletions": 1
+    },
+    "files": [
+      {
+        "path": ".github/workflows/deploy.yml",
+        "status": "modified",
+        "risk_categories": ["ci", "infra"]
+      }
+    ],
+    "risk": {
+      "level": "high",
+      "categories": ["ci", "infra"],
+      "protected_paths_touched": true
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "checks": [
+      {
+        "check_id": "lint",
+        "type": "lint",
+        "status": "passed"
+      }
+    ]
+  },
+  "approvals": [],
+  "evidence": [],
+  "result": {
+    "status": "verified",
+    "merge_ready": false,
+    "residual_risks": ["Protected path approval is missing."]
+  },
+  "integrity": {
+    "digest_algorithm": "sha256",
+    "record_digest": null,
+    "canonicalization": "rfc8785-jcs",
+    "signatures": []
+  }
+}

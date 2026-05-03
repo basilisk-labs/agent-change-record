@@ -1,0 +1,16 @@
+{
+  "name": "agent-change-record",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Specification, schema, examples, and tests for Agent Change Record.",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/validate-examples.mjs",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "prettier": "^3.3.3"
+  }
+}

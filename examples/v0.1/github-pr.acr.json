@@ -1,0 +1,169 @@
+{
+  "acr_version": "0.1.0",
+  "record_type": "agent_change_record",
+  "record_id": "acr_01HXGITHUBPR",
+  "created_at": "2026-05-03T12:30:00Z",
+  "producer": {
+    "name": "agentplane",
+    "version": "0.5.0"
+  },
+  "repository": {
+    "vcs": "git",
+    "remote": "https://github.com/example/project",
+    "base_ref": "main",
+    "base_commit": "abc123",
+    "work_ref": "task/202605030101-ABC123/acr",
+    "work_commit": "def456",
+    "change_request": {
+      "provider": "github",
+      "type": "pull_request",
+      "id": "42"
+    }
+  },
+  "task": {
+    "task_id": "202605030101-ABC123",
+    "title": "Add ACR validation",
+    "intent": "Add schema and CI validation for Agent Change Record.",
+    "requested_by": {
+      "type": "agentplane_role",
+      "id": "ORCHESTRATOR"
+    }
+  },
+  "agent": {
+    "id": "CODER",
+    "name": "Codex",
+    "agent_type": "coding_agent",
+    "model": {
+      "provider": "openai",
+      "name": "unknown",
+      "version": "unknown"
+    },
+    "toolchain": [
+      {
+        "name": "agentplane",
+        "version": "0.5.0"
+      },
+      {
+        "name": "git",
+        "version": "2.45.0"
+      }
+    ]
+  },
+  "plan": {
+    "status": "approved",
+    "artifact": {
+      "path": ".agentplane/tasks/202605030101-ABC123/README.md",
+      "sha256": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "approved_at": "2026-05-03T12:10:00Z",
+    "approved_by": {
+      "type": "agentplane_role",
+      "id": "ORCHESTRATOR"
+    }
+  },
+  "permissions": {
+    "filesystem": {
+      "allowed_paths": ["packages/**", "spec/**", "docs/**"],
+      "protected_paths": [".github/**", "infra/**"]
+    },
+    "network": {
+      "mode": "approval_required"
+    },
+    "secrets": {
+      "access": "none"
+    },
+    "tools": [
+      {
+        "name": "shell",
+        "allowed": true
+      }
+    ]
+  },
+  "policy": {
+    "policy_version": "0.1.0",
+    "decisions": [
+      {
+        "rule_id": "plan.required",
+        "decision": "pass",
+        "reason": "Plan approval is recorded."
+      },
+      {
+        "rule_id": "verification.required",
+        "decision": "pass",
+        "reason": "Verification passed."
+      }
+    ]
+  },
+  "changes": {
+    "summary": "Added schema validation and examples.",
+    "diff_stats": {
+      "files_changed": 6,
+      "insertions": 420,
+      "deletions": 0
+    },
+    "files": [
+      {
+        "path": "spec/v0.1/acr.schema.json",
+        "status": "added",
+        "risk_categories": ["schema"]
+      },
+      {
+        "path": "scripts/validate-examples.mjs",
+        "status": "added",
+        "risk_categories": ["tooling", "tests"]
+      }
+    ],
+    "risk": {
+      "level": "medium",
+      "categories": ["schema", "tooling"],
+      "protected_paths_touched": false
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "checks": [
+      {
+        "check_id": "schema-fixtures",
+        "type": "schema_validation",
+        "command": "npm test",
+        "status": "passed",
+        "exit_code": 0
+      }
+    ]
+  },
+  "approvals": [
+    {
+      "approval_id": "approval_01HXPLAN",
+      "type": "plan_approval",
+      "decision": "approved",
+      "approved_by": {
+        "type": "agentplane_role",
+        "id": "ORCHESTRATOR"
+      },
+      "approved_at": "2026-05-03T12:10:00Z",
+      "scope": "task"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "plan",
+      "path": ".agentplane/tasks/202605030101-ABC123/README.md",
+      "sha256": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  ],
+  "result": {
+    "status": "finished",
+    "merge_ready": true,
+    "residual_risks": [],
+    "rollback": {
+      "available": true,
+      "notes": "Revert work_commit def456 if validation fails downstream."
+    }
+  },
+  "integrity": {
+    "digest_algorithm": "sha256",
+    "record_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+    "canonicalization": "rfc8785-jcs",
+    "signatures": []
+  }
+}

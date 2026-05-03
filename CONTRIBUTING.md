@@ -1,0 +1,24 @@
+# Contributing
+
+Contributions are welcome when they improve ACR as a practical, verifiable standard.
+
+## Useful contributions
+
+- schema corrections
+- validator test cases
+- examples from real review workflows
+- privacy and redaction guidance
+- CI integration recipes
+- RFCs for future versions
+
+## Pull request checklist
+
+- Keep normative changes in `spec/v*/acr.md` and the matching schema.
+- Add or update examples when behavior changes.
+- Add valid and invalid fixtures for schema changes.
+- Run `npm test`.
+- Avoid committing prompts, transcripts, secrets, private URLs, or personal data in examples.
+
+## Style
+
+Use direct language. Prefer testable statements over marketing claims.

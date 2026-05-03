@@ -1,0 +1,99 @@
+{
+  "acr_version": "0.1.0",
+  "record_type": "agent_change_record",
+  "record_id": "acr_01HXHIGHRISK",
+  "created_at": "2026-05-03T13:20:00Z",
+  "producer": {
+    "name": "agentplane",
+    "version": "0.5.0"
+  },
+  "repository": {
+    "vcs": "git",
+    "base_commit": "abc123",
+    "work_commit": "def456"
+  },
+  "task": {
+    "task_id": "202605030104-RISK01",
+    "title": "High-risk auth change",
+    "intent": "Show high-risk classification for authentication changes."
+  },
+  "agent": {
+    "name": "Codex",
+    "agent_type": "coding_agent",
+    "model": {
+      "provider": "openai",
+      "name": "unknown",
+      "version": "unknown"
+    }
+  },
+  "plan": {
+    "status": "approved"
+  },
+  "permissions": {
+    "network": {
+      "mode": "approval_required"
+    },
+    "secrets": {
+      "access": "none"
+    }
+  },
+  "policy": {
+    "decisions": [
+      {
+        "rule_id": "security_review.required",
+        "decision": "warning",
+        "reason": "Auth code changed and needs human review before merge."
+      }
+    ]
+  },
+  "changes": {
+    "summary": "Changed token validation logic.",
+    "diff_stats": {
+      "files_changed": 2,
+      "insertions": 35,
+      "deletions": 12
+    },
+    "files": [
+      {
+        "path": "src/auth/token.ts",
+        "status": "modified",
+        "risk_categories": ["auth", "security"]
+      }
+    ],
+    "risk": {
+      "level": "high",
+      "categories": ["auth", "security"],
+      "protected_paths_touched": false
+    }
+  },
+  "verification": {
+    "status": "partial",
+    "checks": [
+      {
+        "check_id": "unit-auth",
+        "type": "test",
+        "command": "npm test -- auth",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "check_id": "manual-security-review",
+        "type": "manual_review",
+        "status": "not_run"
+      }
+    ]
+  },
+  "approvals": [],
+  "evidence": [],
+  "result": {
+    "status": "verified",
+    "merge_ready": false,
+    "residual_risks": ["Manual security review is still required."]
+  },
+  "integrity": {
+    "digest_algorithm": "sha256",
+    "record_digest": null,
+    "canonicalization": "rfc8785-jcs",
+    "signatures": []
+  }
+}

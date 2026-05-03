@@ -1,0 +1,91 @@
+{
+  "acr_version": "0.1.0",
+  "record_type": "agent_change_record",
+  "record_id": "acr_01HXMINIMAL",
+  "created_at": "2026-05-03T12:00:00Z",
+  "producer": {
+    "name": "agentplane",
+    "version": "0.5.0"
+  },
+  "repository": {
+    "vcs": "git",
+    "base_commit": "abc123",
+    "work_commit": "def456"
+  },
+  "task": {
+    "task_id": "202605030101-ABC123",
+    "title": "Implement ACR v0.1",
+    "intent": "Add Agent Change Record generation and validation support."
+  },
+  "agent": {
+    "name": "Codex",
+    "agent_type": "coding_agent",
+    "model": {
+      "provider": "openai",
+      "name": "unknown",
+      "version": "unknown"
+    }
+  },
+  "plan": {
+    "status": "approved"
+  },
+  "permissions": {
+    "network": {
+      "mode": "disabled"
+    },
+    "secrets": {
+      "access": "none"
+    }
+  },
+  "policy": {
+    "decisions": [
+      {
+        "rule_id": "plan.required",
+        "decision": "pass",
+        "reason": "Approved plan exists."
+      }
+    ]
+  },
+  "changes": {
+    "summary": "Added ACR support.",
+    "diff_stats": {
+      "files_changed": 3,
+      "insertions": 240,
+      "deletions": 4
+    },
+    "files": [
+      {
+        "path": "packages/acr/src/index.ts",
+        "status": "added",
+        "risk_categories": ["schema", "tooling"]
+      }
+    ],
+    "risk": {
+      "level": "medium",
+      "categories": ["schema", "tooling"],
+      "protected_paths_touched": false
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "checks": [
+      {
+        "check_id": "schema",
+        "type": "schema_validation",
+        "status": "passed"
+      }
+    ]
+  },
+  "approvals": [],
+  "evidence": [],
+  "result": {
+    "status": "finished",
+    "merge_ready": true
+  },
+  "integrity": {
+    "digest_algorithm": "sha256",
+    "record_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+    "canonicalization": "rfc8785-jcs",
+    "signatures": []
+  }
+}
